@@ -63,4 +63,9 @@ node cli.mjs screen job-lab/state.json job-lab/jobs.json
 
 规则词表目前只有 `presales`、`heavy_oncall`、`onsite`，均只能把 `shortlist` 转成 `review`，不能学习新的地点、修正漏筛、理解所有否定句或自动判断岗位真伪。它是确定性学习实验，不依赖 LLM；不要用合成题成绩外推真实求职结果。
 
-延伸：如与 `myself` 工作区一起使用，可查阅其中的 `knowledge/nav-rsi-learning-roadmap.md` 和 `knowledge/nav-agent-evaluation.md`。
+## 5. RSI 学习与评测资料
+
+- [RSI 四周学习路线](docs/rsi-learning-roadmap.md)：从固定评分器和基线开始，逐步练习反馈重试、RLM 对照、策略晋级和回滚；也收录了 Prime Agent、GEPA、SkillOpt 和 Awesome RSI 的选用建议。
+- [Agent 与 RSI 评测实战](docs/agent-evaluation.md)：如何选 benchmark、拆分题集、写评分器并做配对 A/B；附一个不需要模型的评分器示例，以及如何把这些方法用到本仓库的岗位筛选实验。
+
+建议先跑第 1 节的 `demo`，再读评测指南设计自己的留出题。想补理论或尝试外部工具时，再按四周路线练习。

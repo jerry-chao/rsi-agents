@@ -14,6 +14,8 @@ import { profile, rounds, sheets, test } from './fixtures.mjs';
 import { blind as formatBlind, select as formatSelect, teach as formatTeach } from './format-fixtures.mjs';
 import { p1Blind, p1Select, p1Teach, p1ExtractExpected } from './p1-fixtures.mjs';
 import { gradeExtract } from './p1.mjs';
+import { runHandoffDemo, validateHandoffPackage } from './handoff.mjs';
+import { handoffCases } from './handoff-fixtures.mjs';
 
 const run = promisify(execFile);
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
@@ -22,6 +24,8 @@ const help = `Usage (from this directory):
   node cli.mjs demo
   node cli.mjs format-demo
   node cli.mjs p1-demo
+  node cli.mjs handoff-demo
+  node cli.mjs handoff-check <package.json>
   node cli.mjs fixtures <new-directory>
   node cli.mjs format-fixtures <new-directory>
   node cli.mjs init <profile.json> <new-state.json>
@@ -103,7 +107,7 @@ function demo() {
 }
 
 async function main([command, ...args]) {
-  const arities = { demo: 0, 'format-demo': 0, 'p1-demo': 0, fixtures: 1, 'format-fixtures': 1, init: 2, screen: 2, refine: 3, rollback: 2 };
+  const arities = { demo: 0, 'format-demo': 0, 'p1-demo': 0, 'handoff-demo': 0, 'handoff-check': 1, fixtures: 1, 'format-fixtures': 1, init: 2, screen: 2, refine: 3, rollback: 2 };
   if (!command || command === '--help') return help;
   if (command === 'eval' ? args.length < 3 : !Object.hasOwn(arities, command) || args.length !== arities[command]) {
     throw new Error(help);
@@ -112,6 +116,8 @@ async function main([command, ...args]) {
   if (command === 'demo') return demo();
   if (command === 'format-demo') return formatDemo();
   if (command === 'p1-demo') return p1Demo();
+  if (command === 'handoff-demo') return runHandoffDemo(handoffCases);
+  if (command === 'handoff-check') return validateHandoffPackage(await read(first));
   if (command === 'format-fixtures') {
     await mkdir(first);
     const files = { 'ccb-teach': formatTeach[0], 'ccb-select': formatSelect[0], 'ccb-blind': formatBlind[0],

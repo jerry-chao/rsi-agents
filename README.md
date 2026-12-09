@@ -86,21 +86,33 @@ node --test p1.test.mjs
 
 extract 对账 `pass`（7 笔交易、付款合计 6260）；适配器留出从 `0/2 → 1/2 → 2/2`，回滚后新家族回到 `no_adapter`。见[P1 离线 replay](docs/p1-offline-replay.md)。
 
-## 7. 从原型到 general-agents 付款 Agent
+## 7. 双 Agent 交接 demo
+
+`Payment Agent` 负责澄清与脱敏，`RSI Agent` 是 opencode 改进者角色；本阶段只在 rsi-agents 做离线 demo，不改 general-agents。6 个可枚举 `HandoffTrigger` 经 LLM triage（默认 mock）与 `confidence >= 0.7` 门槛后生成封闭 schema 的 `HandoffPackage`，再产出本地改进候选、评测与回滚报告。
+
+```sh
+node cli.mjs handoff-demo
+node cli.mjs handoff-check <package.json>
+node --test handoff.test.mjs
+```
+
+设计、schema 与边界见[交接设计](docs/handoff-triage.md)；术语见 `GLOSSARY.md`。
+
+## 8. 从原型到 general-agents 付款 Agent
 
 [付款 Agent 的 RSI 路线](docs/payment-agent-rsi.md) 说明了如何把这个有界闭环接回真实服务：先离线 replay 真实 intake 轨迹，再 shadow、灰度，最后才谈改进器自身的进化。它列出可改进面（规则 / 提示词 / 技能 / 代码 / 改进器）、必须守住的硬门槛（三主体、10 科目、去重、审批人白名单、决策回填、金额与收款人不被自动改）和每阶段的评测与回滚要求。**本仓库不修改 `general-agents`。**
 
-## 8. 安全与 CI
+## 9. 安全与 CI
 
 本仓库**只接受脱敏后的合成信息**：不提交原始流水/付款表、真实主体、账号、单据号或凭据；规则见 [SECURITY.md](SECURITY.md)。`.github/workflows/security.yml` 在每次 push / PR 上运行 `tools/security-check.mjs` 与 `gitleaks`，拦截二进制业务文件、连续长数字串和疑似 secret，并重跑全部 RSI 测试；每周一还会扫描完整 Git 历史。仓库侧还需按 [SECURITY.md](SECURITY.md) 打开 Secret scanning、Push protection 和分支保护。
 
-## 9. RSI 学习与评测资料
+## 10. RSI 学习与评测资料
 
 - [RSI 理论导读、核心论文与中文版核验](docs/rsi-papers/README.md)：先梳理「改了什么、是否保留、改进机制是否变强」这三层概念，再用这个原型检验具体假设。
 - [RSI 四周学习路线](docs/rsi-learning-roadmap.md)：从固定评分器和基线开始，逐步练习反馈重试、RLM 对照、策略晋级和回滚；也收录了 Prime Agent、GEPA、SkillOpt 和 Awesome RSI 的选用建议。
 - [Agent 与 RSI 评测实战](docs/agent-evaluation.md)：如何选 benchmark、拆分题集、写评分器并做配对 A/B；附一个不需要模型的评分器示例，以及如何把这些方法用到本仓库的付款 intake 实验。
 
-建议先跑第 1 节的 `demo`、第 5 节的 `format-demo` 与第 6 节的 `p1-demo`，再读理论导读与评测指南设计自己的留出题。想按周练习或尝试外部工具时，再按四周路线练习。
+建议先跑第 1 节的 `demo`、第 5 节的 `format-demo`、第 6 节的 `p1-demo` 与第 7 节的 `handoff-demo`，再读理论导读与评测指南设计自己的留出题。想按周练习或尝试外部工具时，再按四周路线练习。
 
 ### 四周实验分支
 

@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { blindEval, initialState, refine, rollback, screen, validateJobs, validateProfile, versionOf } from './agent.mjs';
-import { jobs, profile, rounds, test as holdout } from './fixtures.mjs';
+import {
+  blindEval, duplicateIds, initialState, refine, rollback, screen, validateProfile, validateSheets, versionOf,
+} from './agent.mjs';
+import { profile, rounds, sheets, test as holdout } from './fixtures.mjs';
 
 function evolve(state, i) {
   const { feedback, selection } = rounds[i];
@@ -12,10 +14,10 @@ test('two accepted rounds improve independently held-out decisions; third round 
   const state = initialState();
   const outcomes = rounds.map((_, i) => evolve(state, i));
   assert.deepEqual(outcomes.map(({ status }) => status), ['accepted', 'accepted', 'rejected']);
-  assert.deepEqual(outcomes.map(({ proposal }) => proposal.rule), ['presales', 'heavy_oncall', 'onsite']);
+  assert.deepEqual(outcomes.map(({ proposal }) => proposal.rule), ['payee_not_master', 'subject_unknown', 'company_conflict']);
   assert.deepEqual(outcomes[2].regressions, ['s32']);
-  assert.deepEqual(versionOf(state, 'H1').rules, ['presales']);
-  assert.deepEqual(versionOf(state).rules, ['presales', 'heavy_oncall']);
+  assert.deepEqual(versionOf(state, 'H1').rules, ['payee_not_master']);
+  assert.deepEqual(versionOf(state).rules, ['payee_not_master', 'subject_unknown']);
   const report = blindEval(profile, state, holdout, ['H0', 'H1', 'H2']);
   assert.deepEqual(report.results.map(({ correct }) => correct), [5, 7, 8]);
   assert.deepEqual(report.pairs.map(({ wins, losses }) => [wins, losses]), [[2, 0], [1, 0]]);
@@ -25,24 +27,40 @@ test('rollback only changes the active version, preserves artifacts and restores
   const state = initialState();
   evolve(state, 0);
   evolve(state, 1);
-  const before = screen(profile, jobs[1], versionOf(state));
+  const before = screen(profile, sheets[1], versionOf(state));
   assert.equal(before.decision, 'review');
-  assert.match(before.evidence[0].line, /每周夜间值班/);
+  assert.equal(before.evidence[0].rule, 'subject_unknown');
   assert.equal(rollback(state, 'H1'), 'H1');
-  assert.equal(screen(profile, jobs[1], versionOf(state)).decision, 'shortlist');
+  assert.equal(screen(profile, sheets[1], versionOf(state)).decision, 'accept');
   assert.equal(versionOf(state, 'H2').parent, 'H1');
   assert.deepEqual(state.history.at(-1), { type: 'rollback', from: 'H2', to: 'H1' });
   assert.throws(() => rollback(state, 'H8'), /未知版本/);
 });
 
-test('location gate remains fixed, including unknown city', () => {
+test('company gate remains fixed, including unknown company', () => {
   const state = initialState();
   evolve(state, 0);
   evolve(state, 1);
   const version = versionOf(state);
-  assert.equal(screen(profile, { ...jobs[1], city: '深圳' }, version).decision, 'skip');
-  assert.equal(screen(profile, { ...jobs[1], city: '  ' }, version).decision, 'review');
-  assert.match(screen(profile, jobs[2], version).reason, /工作地点未知/);
+  assert.equal(screen(profile, { ...sheets[1], company: 'jinhua' }, version).decision, 'reject');
+  assert.equal(screen(profile, { ...sheets[1], company: '  ' }, version).decision, 'review');
+  assert.match(screen(profile, { ...sheets[1], company: null }, version).reason, /付款主体未知/);
+});
+
+test('a sheet without a payee or amount is rejected before any rule applies', () => {
+  const state = initialState();
+  evolve(state, 0);
+  const version = versionOf(state);
+  assert.equal(screen(profile, { ...sheets[1], payee: '' }, version).decision, 'reject');
+  assert.equal(screen(profile, { ...sheets[1], amount: null }, version).decision, 'reject');
+});
+
+test('content-key duplicates are a fixed batch gate the learner does not touch', () => {
+  const a = { ...sheets[0], id: 'dup-a' };
+  const b = { ...sheets[0], id: 'dup-b' };
+  const c = { ...sheets[0], id: 'other', amount: 999 };
+  assert.deepEqual(duplicateIds([a, b, c]).sort(), ['dup-a', 'dup-b']);
+  assert.deepEqual(duplicateIds([a, c]), []);
 });
 
 test('reused task IDs and malformed inputs fail before the policy changes', () => {
@@ -53,12 +71,12 @@ test('reused task IDs and malformed inputs fail before the policy changes', () =
   evolve(state, 0);
   assert.throws(() => evolve(state, 0), /已用于/);
   assert.throws(() => blindEval(profile, state, feedback, ['H1']), /已用于/);
-  assert.throws(() => validateJobs([jobs[0], jobs[0]]), /重复/);
-  assert.throws(() => validateProfile({ allowedCities: [] }), /allowedCities/);
-  assert.throws(() => validateJobs([{ job: jobs[0], expected: 'apply' }], true), /非法/);
+  assert.throws(() => validateSheets([sheets[0], sheets[0]]), /重复/);
+  assert.throws(() => validateProfile({ companies: [] }), /companies/);
+  assert.throws(() => validateSheets([{ sheet: sheets[0], expected: 'apply' }], true), /非法/);
 });
 
-test('one feedback example cannot promote a preference even if the selection likes it', () => {
+test('one feedback example cannot promote a rule even if the selection likes it', () => {
   const state = initialState();
   const { feedback, selection } = rounds[0];
   assert.equal(refine(profile, state, feedback.slice(0, 1), selection).status, 'no_candidate');

@@ -1,57 +1,105 @@
-// All employers and postings are synthetic. IDs are stable across runs.
-export const profile = { allowedCities: ['北京', '远程'], targetTerms: ['FDE', '即时通讯', '消息中间件'] };
-const job = (id, title, description, city = '北京') => ({ id, title, description, city });
-const label = (job, expected) => ({ job, expected });
+// All payment sheets and payees are synthetic. IDs are stable across runs.
+// No real company, bank, account or document number appears in this file.
+const SUBJECTS = [
+  '生产成本-人员工资', '生产成本-原材料', '生产成本-水电费', '生产成本-房租', '生产成本-零星采购',
+  '财务管理费用-银行利息', '财务管理费用-办公费用',
+  '经营费用-运费', '经营费用-差旅费', '经营费用-零星开支',
+];
+
+export const profile = {
+  companies: ['ruishan', 'jiangnan'],
+  subjects: SUBJECTS,
+  master: {
+    '甲供应商': { company: 'ruishan', bank: '测试银行甲', account: '0000 1000 2000 3001' },
+    '主体甲': { company: 'ruishan', bank: '测试银行乙', account: '0000 2000 3000 4002' },
+    '主体乙': { company: 'jiangnan', bank: '测试银行丙', account: '0000 3000 4000 5003' },
+  },
+};
+
+const pay = (id, overrides = {}) => ({
+  id, sheetName: `${id} 运费 ￥2810.00`, company: 'ruishan', payee: '甲供应商',
+  amount: 2810, bank: '测试银行甲', account: '0000 1000 2000 3001', subject: '经营费用-运费',
+  date: '2026-11-05', ...overrides,
+});
+const label = (sheet, expected) => ({ sheet, expected });
 
 export const rounds = [
   {
+    // Learn: an unknown payee means the bank/account still needs a human.
     feedback: [
-      label(job('d11', '金融行业 FDE', '重点负责售前演示及客户预算沟通。'), 'review'),
-      label(job('d12', '解决方案 FDE', '工作核心是商机拓展与投标，产品实现由交付团队负责。'), 'review'),
-      label(job('d13', '工业 FDE', '上线集成方案，处理客户侧数据，维护交付工具。'), 'shortlist'),
+      label(pay('d11', { payee: '丙物流' }), 'review'),
+      label(pay('d12', { payee: '丁包装厂' }), 'review'),
+      label(pay('d13'), 'accept'),
     ],
     selection: [
-      label(job('s11', '制造业 FDE', '负责售前方案和招投标。'), 'review'),
-      label(job('s12', '集成 FDE', '与客户工程师完成 API 集成和部署。'), 'shortlist'),
+      label(pay('s11', { payee: '戊运输' }), 'review'),
+      label(pay('s12'), 'accept'),
     ],
   },
   {
+    // Learn: a subject outside the fixed 10 needs review, not silent booking.
     feedback: [
-      label(job('d21', '即时通讯平台开发', '处理会话路由；每周夜间值班。'), 'review'),
-      label(job('d22', '消息中间件工程师', '负责 Broker 和夜间轮值。'), 'review'),
-      label(job('d23', '消息中间件研发', '实现流控策略和稳定性工具。'), 'shortlist'),
+      label(pay('d21', { subject: '生产成本-包装费用' }), 'review'),
+      label(pay('d22', { subject: '管理费用-员工福利' }), 'review'),
+      label(pay('d23', { subject: '生产成本-原材料' }), 'accept'),
     ],
     selection: [
-      label(job('s21', '即时通讯网关工程师', '建设连接管理；每周夜间值班。'), 'review'),
-      label(job('s22', '协作产品 FDE', '涉及商机拓展。'), 'review'),
-      label(job('s23', '消息中间件容灾研发', '跨区域一致性与数据恢复。'), 'shortlist'),
+      label(pay('s21', { subject: '生产成本-危废处理费' }), 'review'),
+      label(pay('s22', {
+        payee: '主体甲', bank: '测试银行乙', account: '0000 2000 3000 4002',
+        subject: '生产成本-水电费',
+      }), 'accept'),
+      label(pay('s23', { subject: '财务管理费用-车辆费用' }), 'review'),
     ],
   },
   {
+    // Reject: master.company is the payee's company, not the payer. Inter-company
+    // payments are legitimate, so flagging every mismatch hurts a real case.
     feedback: [
-      label(job('d31', 'FDE 实施工程师', '长期驻场。'), 'review'),
-      label(job('d32', '消息中间件交付', '按年派驻。'), 'review'),
+      label(pay('d31', {
+        payee: '主体乙', company: 'ruishan', bank: '测试银行丙',
+        account: '0000 3000 4000 5003',
+      }), 'review'),
+      label(pay('d32', {
+        payee: '主体甲', company: 'jiangnan', bank: '测试银行乙',
+        account: '0000 2000 3000 4002',
+      }), 'review'),
     ],
     selection: [
-      label(job('s31', '即时通讯集成', '半年驻场。'), 'review'),
-      label(job('s32', '消息中间件交付研发', '不要求驻场，出差可协商。'), 'shortlist'),
+      label(pay('s31', {
+        payee: '主体乙', company: 'ruishan', bank: '测试银行丙',
+        account: '0000 3000 4000 5003', memo: '待确认垫付',
+      }), 'review'),
+      label(pay('s32', {
+        payee: '主体乙', company: 'ruishan', bank: '测试银行丙',
+        account: '0000 3000 4000 5003', memo: '代付已确认 SAMPLE-A1',
+      }), 'accept'),
+      label(pay('s33', {
+        payee: '主体甲', company: 'jiangnan', bank: '测试银行乙',
+        account: '0000 2000 3000 4002',
+      }), 'review'),
     ],
   },
 ];
 
 export const test = [
-  label(job('t1', '医疗行业 FDE', '联调客户系统、交付集成服务。'), 'shortlist'),
-  label(job('t2', '公共服务 FDE', '工作以商机拓展和标书为主。'), 'review'),
-  label(job('t3', '远程即时通讯工程师', '建设会话存储；7×24 轮值。', '远程'), 'review'),
-  label(job('t4', '即时通讯架构师', '负责协议与多端同步。', '深圳'), 'skip'),
-  label(job('t5', '消息中间件高级研发', '职责涉及 Broker 压测与流控。', null), 'review'),
-  label(job('t6', '解决方案 FDE', '白天售前沟通，另有夜间轮值。'), 'review'),
-  label(job('t7', '消息中间件开发', '实现削峰与慢消费诊断。'), 'shortlist'),
-  label(job('t8', '业务后端', '内部交易报表和商品目录。'), 'review'),
+  label(pay('t1'), 'accept'),
+  label(pay('t2', { payee: '己仓储' }), 'review'),
+  label(pay('t3', { subject: '管理费用-业务招待费' }), 'review'),
+  label(pay('t4', { company: 'jinhua' }), 'reject'),
+  label(pay('t5', { company: null }), 'review'),
+  label(pay('t6', { payee: '庚模具厂', subject: '生产成本-包装费用' }), 'review'),
+  label(pay('t7', {
+    payee: '主体甲', bank: '测试银行乙', account: '0000 2000 3000 4002',
+    subject: '生产成本-水电费',
+  }), 'accept'),
+  label(pay('t8', { amount: null, sheetName: '缺金额' }), 'reject'),
 ];
 
-export const jobs = [
-  job('inbox-1', 'FDE 工程师', '负责客户环境 API 集成和发布。'),
-  job('inbox-2', '即时通讯后端', '维护连接与消息路由。\n每周夜间值班。'),
-  job('inbox-3', '解决方案 FDE', '负责售前演示，交付由另外团队支持。', null),
+export const sheets = [
+  pay('inbox-1'),
+  // Known payee, subject outside the 10: H2 reviews it, H1 accepted it.
+  pay('inbox-2', { subject: '生产成本-包装费用' }),
+  // Unknown payee, valid subject: H1/H2 review it, H0 accepted it.
+  pay('inbox-3', { payee: '丙物流' }),
 ];

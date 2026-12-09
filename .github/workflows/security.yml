@@ -1,0 +1,22 @@
+name: Security
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Reject raw artifacts and sensitive patterns
+        run: node tools/security-check.mjs
+      - name: Run RSI experiments
+        run: node --test agent.test.mjs format.test.mjs p1.test.mjs lab/*.test.mjs

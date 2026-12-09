@@ -10,6 +10,10 @@ description = "Long contiguous numeric identifier (possible real account or seri
 regex = '''\b\d{12,}\b'''
 tags = ["payment", "desensitization"]
 
+[rules.allowlist]
+description = "Published paper/article URLs contain long numeric IDs, not business data"
+paths = ['''docs/rsi-papers/README.md''', '''docs/rsi-learning-roadmap.md''']
+
 [[rules]]
 id = "wecom-style-id"
 description = "WeCom-style bot or corp identifier"

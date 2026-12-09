@@ -1,0 +1,21 @@
+title = "rsi-agents gitleaks config"
+
+[extend]
+useDefault = true
+
+# Business-data rules are additive: gitleaks' built-in secret patterns still run.
+[[rules]]
+id = "payment-long-numeric-id"
+description = "Long contiguous numeric identifier (possible real account or serial)"
+regex = '''\b\d{12,}\b'''
+tags = ["payment", "desensitization"]
+
+[[rules]]
+id = "wecom-style-id"
+description = "WeCom-style bot or corp identifier"
+regex = '''\b(?:ww|wx)[A-Za-z0-9]{16,}\b'''
+tags = ["wecom", "secret"]
+
+[allowlist]
+description = "Public document URLs contain long numeric IDs that are not business data"
+regexes = ['''https?://[^\s]+''']

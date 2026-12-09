@@ -92,7 +92,7 @@ extract 对账 `pass`（7 笔交易、付款合计 6260）；适配器留出从 
 
 ## 8. 安全与 CI
 
-本仓库**只接受脱敏后的合成信息**：不提交原始流水/付款表、真实主体、账号、单据号或凭据；规则见 [SECURITY.md](SECURITY.md)。`.github/workflows/security.yml` 在每次 push / PR 上运行 `tools/security-check.mjs` 拦截二进制业务文件、连续长数字串和疑似 secret，并重跑全部 RSI 测试。
+本仓库**只接受脱敏后的合成信息**：不提交原始流水/付款表、真实主体、账号、单据号或凭据；规则见 [SECURITY.md](SECURITY.md)。`.github/workflows/security.yml` 在每次 push / PR 上运行 `tools/security-check.mjs` 与 `gitleaks`，拦截二进制业务文件、连续长数字串和疑似 secret，并重跑全部 RSI 测试；每周一还会扫描完整 Git 历史。仓库侧还需按 [SECURITY.md](SECURITY.md) 打开 Secret scanning、Push protection 和分支保护。
 
 ## 9. RSI 学习与评测资料
 

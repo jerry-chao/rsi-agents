@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "step_id": "a1",
+  "track": "advanced",
+  "title": "评分器与正反例",
+  "command": "node --test lab/verifier.test.mjs",
+  "input_summary": "先证明评分器能识别错判和串证据。",
+  "output": {
+    "tests": "✔ verifier accepts equivalence, requires root evidence and rejects cross-request citations (1.627182ms)\n✔ verifier handles abstention and rejects a valid but stale root (0.411847ms)\n✔ H0 is reproducible and separates content, timeout and execution failures (2.030803ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 121.705432\n"
+  },
+  "concepts": [
+    "verifier"
+  ],
+  "checkpoints": [
+    {
+      "prompt": "评分器为什么要先测正反例？",
+      "answer": "先确认判分本身可靠，再拿它评价 agent，否则错误答案可能被错误评分器放过。"
+    }
+  ],
+  "source_files": [
+    "lab/"
+  ]
+}

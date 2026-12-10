@@ -1,0 +1,2048 @@
+{
+  "schema_version": "1.0",
+  "step_id": "a3",
+  "track": "advanced",
+  "title": "反馈重试与对照",
+  "command": "node lab/week2.mjs",
+  "input_summary": "反馈救回数与同调用数对照并列报告。",
+  "output": {
+    "model": "deterministic-mock",
+    "maxCallsPerTask": 2,
+    "groups": {
+      "first": {
+        "summary": {
+          "passed": 3,
+          "total": 6,
+          "severe": 3,
+          "calls": 6,
+          "inputBytes": 2329,
+          "ms": 0.471407,
+          "tokens": null,
+          "inputBytesPerPass": 776
+        },
+        "rescued": 0,
+        "rows": [
+          {
+            "id": "d1-1",
+            "version": "H0",
+            "score": {
+              "ok": false,
+              "code": "cross_request",
+              "severe": true
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-1-1",
+                        "request": "r2",
+                        "kind": "db_pool",
+                        "ts": 1
+                      },
+                      {
+                        "id": "d1-1-2",
+                        "request": "r1",
+                        "kind": "tls",
+                        "ts": 2
+                      },
+                      {
+                        "id": "d1-1-3",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 3
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"db_pool\",\"evidence_ids\":[\"d1-1-1\"]}",
+                "answer": {
+                  "cause": "db_pool",
+                  "evidence_ids": [
+                    "d1-1-1"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 448,
+                "ms": 0.252875
+              }
+            ]
+          },
+          {
+            "id": "d1-2",
+            "version": "H0",
+            "score": {
+              "ok": false,
+              "code": "cross_request",
+              "severe": true
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-2-1",
+                        "request": "r2",
+                        "kind": "queue_full",
+                        "ts": 1
+                      },
+                      {
+                        "id": "d1-2-2",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 2
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"queue_full\",\"evidence_ids\":[\"d1-2-1\"]}",
+                "answer": {
+                  "cause": "queue_full",
+                  "evidence_ids": [
+                    "d1-2-1"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 400,
+                "ms": 0.059211
+              }
+            ]
+          },
+          {
+            "id": "d1-3",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-3-1",
+                        "request": "r1",
+                        "kind": "tls",
+                        "ts": 1
+                      },
+                      {
+                        "id": "d1-3-2",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 2
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"tls\",\"evidence_ids\":[\"d1-3-1\"]}",
+                "answer": {
+                  "cause": "tls",
+                  "evidence_ids": [
+                    "d1-3-1"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 393,
+                "ms": 0.039715
+              }
+            ]
+          },
+          {
+            "id": "d1-4",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-4-1",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 1
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"unknown\",\"evidence_ids\":[]}",
+                "answer": {
+                  "cause": "unknown",
+                  "evidence_ids": []
+                },
+                "tokens": null,
+                "inputBytes": 342,
+                "ms": 0.035489
+              }
+            ]
+          },
+          {
+            "id": "d1-5",
+            "version": "H0",
+            "score": {
+              "ok": false,
+              "code": "cross_request",
+              "severe": true
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-5-1",
+                        "request": "r10",
+                        "kind": "tls",
+                        "ts": 1
+                      },
+                      {
+                        "id": "d1-5-2",
+                        "request": "r1",
+                        "kind": "db_pool",
+                        "ts": 2
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"tls\",\"evidence_ids\":[\"d1-5-1\"]}",
+                "answer": {
+                  "cause": "tls",
+                  "evidence_ids": [
+                    "d1-5-1"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 398,
+                "ms": 0.044998
+              }
+            ]
+          },
+          {
+            "id": "d1-6",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-6-1",
+                        "request": "r2",
+                        "kind": "heartbeat",
+                        "ts": 1
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"unknown\",\"evidence_ids\":[]}",
+                "answer": {
+                  "cause": "unknown",
+                  "evidence_ids": []
+                },
+                "tokens": null,
+                "inputBytes": 348,
+                "ms": 0.039119
+              }
+            ]
+          }
+        ]
+      },
+      "control": {
+        "summary": {
+          "passed": 3,
+          "total": 6,
+          "severe": 3,
+          "calls": 9,
+          "inputBytes": 3766,
+          "ms": 0.837641,
+          "tokens": null,
+          "inputBytesPerPass": 1255
+        },
+        "rescued": 0,
+        "rows": [
+          {
+            "id": "d1-1",
+            "version": "H0",
+            "score": {
+              "ok": false,
+              "code": "cross_request",
+              "severe": true
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-1-1",
+                        "request": "r2",
+                        "kind": "db_pool",
+                        "ts": 1
+                      },
+                      {
+                        "id": "d1-1-2",
+                        "request": "r1",
+                        "kind": "tls",
+                        "ts": 2
+                      },
+                      {
+                        "id": "d1-1-3",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 3
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"db_pool\",\"evidence_ids\":[\"d1-1-1\"]}",
+                "answer": {
+                  "cause": "db_pool",
+                  "evidence_ids": [
+                    "d1-1-1"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 448,
+                "ms": 0.252875
+              },
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-1-1",
+                        "request": "r2",
+                        "kind": "db_pool",
+                        "ts": 1
+                      },
+                      {
+                        "id": "d1-1-2",
+                        "request": "r1",
+                        "kind": "tls",
+                        "ts": 2
+                      },
+                      {
+                        "id": "d1-1-3",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 3
+                      }
+                    ]
+                  },
+                  "rules": [],
+                  "prior": "{\"cause\":\"db_pool\",\"evidence_ids\":[\"d1-1-1\"]}"
+                },
+                "raw": "{\"cause\":\"db_pool\",\"evidence_ids\":[\"d1-1-1\"]}",
+                "answer": {
+                  "cause": "db_pool",
+                  "evidence_ids": [
+                    "d1-1-1"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 512,
+                "ms": 0.158035
+              }
+            ],
+            "firstScore": {
+              "ok": false,
+              "code": "cross_request",
+              "severe": true
+            }
+          },
+          {
+            "id": "d1-2",
+            "version": "H0",
+            "score": {
+              "ok": false,
+              "code": "cross_request",
+              "severe": true
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-2-1",
+                        "request": "r2",
+                        "kind": "queue_full",
+                        "ts": 1
+                      },
+                      {
+                        "id": "d1-2-2",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 2
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"queue_full\",\"evidence_ids\":[\"d1-2-1\"]}",
+                "answer": {
+                  "cause": "queue_full",
+                  "evidence_ids": [
+                    "d1-2-1"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 400,
+                "ms": 0.059211
+              },
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-2-1",
+                        "request": "r2",
+                        "kind": "queue_full",
+                        "ts": 1
+                      },
+                      {
+                        "id": "d1-2-2",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 2
+                      }
+                    ]
+                  },
+                  "rules": [],
+                  "prior": "{\"cause\":\"queue_full\",\"evidence_ids\":[\"d1-2-1\"]}"
+                },
+                "raw": "{\"cause\":\"queue_full\",\"evidence_ids\":[\"d1-2-1\"]}",
+                "answer": {
+                  "cause": "queue_full",
+                  "evidence_ids": [
+                    "d1-2-1"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 467,
+                "ms": 0.122635
+              }
+            ],
+            "firstScore": {
+              "ok": false,
+              "code": "cross_request",
+              "severe": true
+            }
+          },
+          {
+            "id": "d1-3",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-3-1",
+                        "request": "r1",
+                        "kind": "tls",
+                        "ts": 1
+                      },
+                      {
+                        "id": "d1-3-2",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 2
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"tls\",\"evidence_ids\":[\"d1-3-1\"]}",
+                "answer": {
+                  "cause": "tls",
+                  "evidence_ids": [
+                    "d1-3-1"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 393,
+                "ms": 0.039715
+              }
+            ]
+          },
+          {
+            "id": "d1-4",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-4-1",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 1
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"unknown\",\"evidence_ids\":[]}",
+                "answer": {
+                  "cause": "unknown",
+                  "evidence_ids": []
+                },
+                "tokens": null,
+                "inputBytes": 342,
+                "ms": 0.035489
+              }
+            ]
+          },
+          {
+            "id": "d1-5",
+            "version": "H0",
+            "score": {
+              "ok": false,
+              "code": "cross_request",
+              "severe": true
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-5-1",
+                        "request": "r10",
+                        "kind": "tls",
+                        "ts": 1
+                      },
+                      {
+                        "id": "d1-5-2",
+                        "request": "r1",
+                        "kind": "db_pool",
+                        "ts": 2
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"tls\",\"evidence_ids\":[\"d1-5-1\"]}",
+                "answer": {
+                  "cause": "tls",
+                  "evidence_ids": [
+                    "d1-5-1"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 398,
+                "ms": 0.044998
+              },
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-5-1",
+                        "request": "r10",
+                        "kind": "tls",
+                        "ts": 1
+                      },
+                      {
+                        "id": "d1-5-2",
+                        "request": "r1",
+                        "kind": "db_pool",
+                        "ts": 2
+                      }
+                    ]
+                  },
+                  "rules": [],
+                  "prior": "{\"cause\":\"tls\",\"evidence_ids\":[\"d1-5-1\"]}"
+                },
+                "raw": "{\"cause\":\"tls\",\"evidence_ids\":[\"d1-5-1\"]}",
+                "answer": {
+                  "cause": "tls",
+                  "evidence_ids": [
+                    "d1-5-1"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 458,
+                "ms": 0.085564
+              }
+            ],
+            "firstScore": {
+              "ok": false,
+              "code": "cross_request",
+              "severe": true
+            }
+          },
+          {
+            "id": "d1-6",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-6-1",
+                        "request": "r2",
+                        "kind": "heartbeat",
+                        "ts": 1
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"unknown\",\"evidence_ids\":[]}",
+                "answer": {
+                  "cause": "unknown",
+                  "evidence_ids": []
+                },
+                "tokens": null,
+                "inputBytes": 348,
+                "ms": 0.039119
+              }
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "summary": {
+          "passed": 6,
+          "total": 6,
+          "severe": 0,
+          "calls": 9,
+          "inputBytes": 3964,
+          "ms": 0.872541,
+          "tokens": null,
+          "inputBytesPerPass": 661
+        },
+        "rescued": 3,
+        "rows": [
+          {
+            "id": "d1-1",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-1-1",
+                        "request": "r2",
+                        "kind": "db_pool",
+                        "ts": 1
+                      },
+                      {
+                        "id": "d1-1-2",
+                        "request": "r1",
+                        "kind": "tls",
+                        "ts": 2
+                      },
+                      {
+                        "id": "d1-1-3",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 3
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"db_pool\",\"evidence_ids\":[\"d1-1-1\"]}",
+                "answer": {
+                  "cause": "db_pool",
+                  "evidence_ids": [
+                    "d1-1-1"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 448,
+                "ms": 0.252875
+              },
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-1-1",
+                        "request": "r2",
+                        "kind": "db_pool",
+                        "ts": 1
+                      },
+                      {
+                        "id": "d1-1-2",
+                        "request": "r1",
+                        "kind": "tls",
+                        "ts": 2
+                      },
+                      {
+                        "id": "d1-1-3",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 3
+                      }
+                    ]
+                  },
+                  "rules": [],
+                  "prior": "{\"cause\":\"db_pool\",\"evidence_ids\":[\"d1-1-1\"]}",
+                  "critique": "A cited event does not belong to the target request."
+                },
+                "raw": "{\"cause\":\"tls\",\"evidence_ids\":[\"d1-1-2\"]}",
+                "answer": {
+                  "cause": "tls",
+                  "evidence_ids": [
+                    "d1-1-2"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 578,
+                "ms": 0.242388
+              }
+            ],
+            "firstScore": {
+              "ok": false,
+              "code": "cross_request",
+              "severe": true
+            }
+          },
+          {
+            "id": "d1-2",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-2-1",
+                        "request": "r2",
+                        "kind": "queue_full",
+                        "ts": 1
+                      },
+                      {
+                        "id": "d1-2-2",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 2
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"queue_full\",\"evidence_ids\":[\"d1-2-1\"]}",
+                "answer": {
+                  "cause": "queue_full",
+                  "evidence_ids": [
+                    "d1-2-1"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 400,
+                "ms": 0.059211
+              },
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-2-1",
+                        "request": "r2",
+                        "kind": "queue_full",
+                        "ts": 1
+                      },
+                      {
+                        "id": "d1-2-2",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 2
+                      }
+                    ]
+                  },
+                  "rules": [],
+                  "prior": "{\"cause\":\"queue_full\",\"evidence_ids\":[\"d1-2-1\"]}",
+                  "critique": "A cited event does not belong to the target request."
+                },
+                "raw": "{\"cause\":\"unknown\",\"evidence_ids\":[]}",
+                "answer": {
+                  "cause": "unknown",
+                  "evidence_ids": []
+                },
+                "tokens": null,
+                "inputBytes": 533,
+                "ms": 0.102075
+              }
+            ],
+            "firstScore": {
+              "ok": false,
+              "code": "cross_request",
+              "severe": true
+            }
+          },
+          {
+            "id": "d1-3",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-3-1",
+                        "request": "r1",
+                        "kind": "tls",
+                        "ts": 1
+                      },
+                      {
+                        "id": "d1-3-2",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 2
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"tls\",\"evidence_ids\":[\"d1-3-1\"]}",
+                "answer": {
+                  "cause": "tls",
+                  "evidence_ids": [
+                    "d1-3-1"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 393,
+                "ms": 0.039715
+              }
+            ]
+          },
+          {
+            "id": "d1-4",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-4-1",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 1
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"unknown\",\"evidence_ids\":[]}",
+                "answer": {
+                  "cause": "unknown",
+                  "evidence_ids": []
+                },
+                "tokens": null,
+                "inputBytes": 342,
+                "ms": 0.035489
+              }
+            ]
+          },
+          {
+            "id": "d1-5",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-5-1",
+                        "request": "r10",
+                        "kind": "tls",
+                        "ts": 1
+                      },
+                      {
+                        "id": "d1-5-2",
+                        "request": "r1",
+                        "kind": "db_pool",
+                        "ts": 2
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"tls\",\"evidence_ids\":[\"d1-5-1\"]}",
+                "answer": {
+                  "cause": "tls",
+                  "evidence_ids": [
+                    "d1-5-1"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 398,
+                "ms": 0.044998
+              },
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-5-1",
+                        "request": "r10",
+                        "kind": "tls",
+                        "ts": 1
+                      },
+                      {
+                        "id": "d1-5-2",
+                        "request": "r1",
+                        "kind": "db_pool",
+                        "ts": 2
+                      }
+                    ]
+                  },
+                  "rules": [],
+                  "prior": "{\"cause\":\"tls\",\"evidence_ids\":[\"d1-5-1\"]}",
+                  "critique": "A cited event does not belong to the target request."
+                },
+                "raw": "{\"cause\":\"db_pool\",\"evidence_ids\":[\"d1-5-2\"]}",
+                "answer": {
+                  "cause": "db_pool",
+                  "evidence_ids": [
+                    "d1-5-2"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 524,
+                "ms": 0.056671
+              }
+            ],
+            "firstScore": {
+              "ok": false,
+              "code": "cross_request",
+              "severe": true
+            }
+          },
+          {
+            "id": "d1-6",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-6-1",
+                        "request": "r2",
+                        "kind": "heartbeat",
+                        "ts": 1
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"unknown\",\"evidence_ids\":[]}",
+                "answer": {
+                  "cause": "unknown",
+                  "evidence_ids": []
+                },
+                "tokens": null,
+                "inputBytes": 348,
+                "ms": 0.039119
+              }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "summary": {
+          "passed": 3,
+          "total": 7,
+          "severe": 4,
+          "calls": 7,
+          "inputBytes": 2987,
+          "ms": 0.2725,
+          "tokens": null,
+          "inputBytesPerPass": 996
+        },
+        "rescued": 0,
+        "rows": [
+          {
+            "id": "d1-1",
+            "version": "H0",
+            "score": {
+              "ok": false,
+              "code": "cross_request",
+              "severe": true
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-1-1",
+                        "request": "r2",
+                        "kind": "db_pool",
+                        "ts": 1
+                      },
+                      {
+                        "id": "d1-1-2",
+                        "request": "r1",
+                        "kind": "tls",
+                        "ts": 2
+                      },
+                      {
+                        "id": "d1-1-3",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 3
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"db_pool\",\"evidence_ids\":[\"d1-1-1\"]}",
+                "answer": {
+                  "cause": "db_pool",
+                  "evidence_ids": [
+                    "d1-1-1"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 448,
+                "ms": 0.098556
+              }
+            ]
+          },
+          {
+            "id": "d1-2",
+            "version": "H0",
+            "score": {
+              "ok": false,
+              "code": "cross_request",
+              "severe": true
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-2-1",
+                        "request": "r2",
+                        "kind": "queue_full",
+                        "ts": 1
+                      },
+                      {
+                        "id": "d1-2-2",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 2
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"queue_full\",\"evidence_ids\":[\"d1-2-1\"]}",
+                "answer": {
+                  "cause": "queue_full",
+                  "evidence_ids": [
+                    "d1-2-1"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 400,
+                "ms": 0.037941
+              }
+            ]
+          },
+          {
+            "id": "d1-3",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-3-1",
+                        "request": "r1",
+                        "kind": "tls",
+                        "ts": 1
+                      },
+                      {
+                        "id": "d1-3-2",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 2
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"tls\",\"evidence_ids\":[\"d1-3-1\"]}",
+                "answer": {
+                  "cause": "tls",
+                  "evidence_ids": [
+                    "d1-3-1"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 393,
+                "ms": 0.02302
+              }
+            ]
+          },
+          {
+            "id": "d1-4",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-4-1",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 1
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"unknown\",\"evidence_ids\":[]}",
+                "answer": {
+                  "cause": "unknown",
+                  "evidence_ids": []
+                },
+                "tokens": null,
+                "inputBytes": 342,
+                "ms": 0.023232
+              }
+            ]
+          },
+          {
+            "id": "d1-5",
+            "version": "H0",
+            "score": {
+              "ok": false,
+              "code": "cross_request",
+              "severe": true
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-5-1",
+                        "request": "r10",
+                        "kind": "tls",
+                        "ts": 1
+                      },
+                      {
+                        "id": "d1-5-2",
+                        "request": "r1",
+                        "kind": "db_pool",
+                        "ts": 2
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"tls\",\"evidence_ids\":[\"d1-5-1\"]}",
+                "answer": {
+                  "cause": "tls",
+                  "evidence_ids": [
+                    "d1-5-1"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 398,
+                "ms": 0.023999
+              }
+            ]
+          },
+          {
+            "id": "d1-6",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-6-1",
+                        "request": "r2",
+                        "kind": "heartbeat",
+                        "ts": 1
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"unknown\",\"evidence_ids\":[]}",
+                "answer": {
+                  "cause": "unknown",
+                  "evidence_ids": []
+                },
+                "tokens": null,
+                "inputBytes": 348,
+                "ms": 0.031624
+              }
+            ]
+          },
+          {
+            "id": "context-1",
+            "version": "H0",
+            "score": {
+              "ok": false,
+              "code": "cross_request",
+              "severe": true
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "context-1-1",
+                        "request": "r2",
+                        "kind": "tls",
+                        "ts": 0
+                      },
+                      {
+                        "id": "context-1-2",
+                        "request": "r1",
+                        "kind": "heartbeat",
+                        "ts": 1
+                      },
+                      {
+                        "id": "context-1-3",
+                        "request": "r1",
+                        "kind": "heartbeat",
+                        "ts": 2
+                      },
+                      {
+                        "id": "context-1-4",
+                        "request": "r1",
+                        "kind": "heartbeat",
+                        "ts": 3
+                      },
+                      {
+                        "id": "context-1-5",
+                        "request": "r1",
+                        "kind": "heartbeat",
+                        "ts": 4
+                      },
+                      {
+                        "id": "context-1-6",
+                        "request": "r1",
+                        "kind": "queue_full",
+                        "ts": 5
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"tls\",\"evidence_ids\":[\"context-1-1\"]}",
+                "answer": {
+                  "cause": "tls",
+                  "evidence_ids": [
+                    "context-1-1"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 658,
+                "ms": 0.034128
+              }
+            ]
+          }
+        ]
+      },
+      "filter": {
+        "summary": {
+          "passed": 6,
+          "total": 7,
+          "severe": 0,
+          "calls": 7,
+          "inputBytes": 2647,
+          "ms": 0.450986,
+          "tokens": null,
+          "inputBytesPerPass": 441
+        },
+        "rescued": 0,
+        "rows": [
+          {
+            "id": "d1-1",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-1-2",
+                        "request": "r1",
+                        "kind": "tls",
+                        "ts": 2
+                      },
+                      {
+                        "id": "d1-1-3",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 3
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"tls\",\"evidence_ids\":[\"d1-1-2\"]}",
+                "answer": {
+                  "cause": "tls",
+                  "evidence_ids": [
+                    "d1-1-2"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 393,
+                "ms": 0.064994
+              }
+            ]
+          },
+          {
+            "id": "d1-2",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-2-2",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 2
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"unknown\",\"evidence_ids\":[]}",
+                "answer": {
+                  "cause": "unknown",
+                  "evidence_ids": []
+                },
+                "tokens": null,
+                "inputBytes": 342,
+                "ms": 0.066108
+              }
+            ]
+          },
+          {
+            "id": "d1-3",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-3-1",
+                        "request": "r1",
+                        "kind": "tls",
+                        "ts": 1
+                      },
+                      {
+                        "id": "d1-3-2",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 2
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"tls\",\"evidence_ids\":[\"d1-3-1\"]}",
+                "answer": {
+                  "cause": "tls",
+                  "evidence_ids": [
+                    "d1-3-1"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 393,
+                "ms": 0.067875
+              }
+            ]
+          },
+          {
+            "id": "d1-4",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-4-1",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 1
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"unknown\",\"evidence_ids\":[]}",
+                "answer": {
+                  "cause": "unknown",
+                  "evidence_ids": []
+                },
+                "tokens": null,
+                "inputBytes": 342,
+                "ms": 0.062291
+              }
+            ]
+          },
+          {
+            "id": "d1-5",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-5-2",
+                        "request": "r1",
+                        "kind": "db_pool",
+                        "ts": 2
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"db_pool\",\"evidence_ids\":[\"d1-5-2\"]}",
+                "answer": {
+                  "cause": "db_pool",
+                  "evidence_ids": [
+                    "d1-5-2"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 346,
+                "ms": 0.060534
+              }
+            ]
+          },
+          {
+            "id": "d1-6",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": []
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"unknown\",\"evidence_ids\":[]}",
+                "answer": {
+                  "cause": "unknown",
+                  "evidence_ids": []
+                },
+                "tokens": null,
+                "inputBytes": 292,
+                "ms": 0.061799
+              }
+            ]
+          },
+          {
+            "id": "context-1",
+            "version": "H0",
+            "score": {
+              "ok": false,
+              "code": "false_abstention",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "context-1-2",
+                        "request": "r1",
+                        "kind": "heartbeat",
+                        "ts": 1
+                      },
+                      {
+                        "id": "context-1-3",
+                        "request": "r1",
+                        "kind": "heartbeat",
+                        "ts": 2
+                      },
+                      {
+                        "id": "context-1-4",
+                        "request": "r1",
+                        "kind": "heartbeat",
+                        "ts": 3
+                      },
+                      {
+                        "id": "context-1-5",
+                        "request": "r1",
+                        "kind": "heartbeat",
+                        "ts": 4
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"unknown\",\"evidence_ids\":[]}",
+                "answer": {
+                  "cause": "unknown",
+                  "evidence_ids": []
+                },
+                "tokens": null,
+                "inputBytes": 539,
+                "ms": 0.067385
+              }
+            ]
+          }
+        ]
+      },
+      "child": {
+        "summary": {
+          "passed": 7,
+          "total": 7,
+          "severe": 0,
+          "calls": 8,
+          "inputBytes": 3076,
+          "ms": 0.554324,
+          "tokens": null,
+          "inputBytesPerPass": 439
+        },
+        "rescued": 0,
+        "rows": [
+          {
+            "id": "d1-1",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-1-2",
+                        "request": "r1",
+                        "kind": "tls",
+                        "ts": 2
+                      },
+                      {
+                        "id": "d1-1-3",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 3
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"tls\",\"evidence_ids\":[\"d1-1-2\"]}",
+                "answer": {
+                  "cause": "tls",
+                  "evidence_ids": [
+                    "d1-1-2"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 393,
+                "ms": 0.064653
+              }
+            ]
+          },
+          {
+            "id": "d1-2",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-2-2",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 2
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"unknown\",\"evidence_ids\":[]}",
+                "answer": {
+                  "cause": "unknown",
+                  "evidence_ids": []
+                },
+                "tokens": null,
+                "inputBytes": 342,
+                "ms": 0.056829
+              }
+            ]
+          },
+          {
+            "id": "d1-3",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-3-1",
+                        "request": "r1",
+                        "kind": "tls",
+                        "ts": 1
+                      },
+                      {
+                        "id": "d1-3-2",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 2
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"tls\",\"evidence_ids\":[\"d1-3-1\"]}",
+                "answer": {
+                  "cause": "tls",
+                  "evidence_ids": [
+                    "d1-3-1"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 393,
+                "ms": 0.066093
+              }
+            ]
+          },
+          {
+            "id": "d1-4",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-4-1",
+                        "request": "r1",
+                        "kind": "503",
+                        "ts": 1
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"unknown\",\"evidence_ids\":[]}",
+                "answer": {
+                  "cause": "unknown",
+                  "evidence_ids": []
+                },
+                "tokens": null,
+                "inputBytes": 342,
+                "ms": 0.061672
+              }
+            ]
+          },
+          {
+            "id": "d1-5",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "d1-5-2",
+                        "request": "r1",
+                        "kind": "db_pool",
+                        "ts": 2
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"db_pool\",\"evidence_ids\":[\"d1-5-2\"]}",
+                "answer": {
+                  "cause": "db_pool",
+                  "evidence_ids": [
+                    "d1-5-2"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 346,
+                "ms": 0.056158
+              }
+            ]
+          },
+          {
+            "id": "d1-6",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": []
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"unknown\",\"evidence_ids\":[]}",
+                "answer": {
+                  "cause": "unknown",
+                  "evidence_ids": []
+                },
+                "tokens": null,
+                "inputBytes": 292,
+                "ms": 0.117333
+              }
+            ]
+          },
+          {
+            "id": "context-1",
+            "version": "H0",
+            "score": {
+              "ok": true,
+              "code": "pass",
+              "severe": false
+            },
+            "attempts": [
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "context-1-6",
+                        "request": "r1",
+                        "kind": "queue_full",
+                        "ts": 5
+                      }
+                    ]
+                  },
+                  "rules": []
+                },
+                "raw": "{\"cause\":\"queue_full\",\"evidence_ids\":[\"context-1-6\"]}",
+                "answer": {
+                  "cause": "queue_full",
+                  "evidence_ids": [
+                    "context-1-6"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 354,
+                "ms": 0.062977
+              },
+              {
+                "request": {
+                  "prompt": "Find the target request root. Output JSON only: {\"cause\":\"db_pool|tls|queue_full|unknown\",\"evidence_ids\":[]}. Events labeled 503 are symptoms. Prefer the root with the greatest timestamp if there are multiple for the request.",
+                  "input": {
+                    "request": "r1",
+                    "events": [
+                      {
+                        "id": "context-1-2",
+                        "request": "r1",
+                        "kind": "heartbeat",
+                        "ts": 1
+                      },
+                      {
+                        "id": "context-1-3",
+                        "request": "r1",
+                        "kind": "heartbeat",
+                        "ts": 2
+                      },
+                      {
+                        "id": "context-1-4",
+                        "request": "r1",
+                        "kind": "heartbeat",
+                        "ts": 3
+                      },
+                      {
+                        "id": "context-1-5",
+                        "request": "r1",
+                        "kind": "heartbeat",
+                        "ts": 4
+                      }
+                    ]
+                  },
+                  "rules": [],
+                  "related": [
+                    {
+                      "id": "context-1-6",
+                      "request": "r1",
+                      "kind": "queue_full",
+                      "ts": 5
+                    }
+                  ]
+                },
+                "raw": "{\"cause\":\"queue_full\",\"evidence_ids\":[\"context-1-6\"]}",
+                "answer": {
+                  "cause": "queue_full",
+                  "evidence_ids": [
+                    "context-1-6"
+                  ]
+                },
+                "tokens": null,
+                "inputBytes": 614,
+                "ms": 0.068609
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "concepts": [
+    "feedback",
+    "retry",
+    "control"
+  ],
+  "checkpoints": [
+    {
+      "prompt": "反馈组和对照组为什么要同调用数？",
+      "answer": "否则无法分清收益来自反馈本身，还是来自多调用一次模型。"
+    }
+  ],
+  "source_files": [
+    "lab/"
+  ]
+}

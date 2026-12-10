@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "step_id": "a7",
+  "track": "advanced",
+  "title": "Prime Agent 补测（未实跑）",
+  "command": "未执行：见 lab/prime-agent.md",
+  "input_summary": "只有机制映射与补测步骤，不是已验证结果。",
+  "output": {
+    "status": "not_run",
+    "reason": "本机未配置可用模型端点；外部 /refine 未实跑"
+  },
+  "concepts": [
+    "prime_agent",
+    "scope",
+    "not_run"
+  ],
+  "checkpoints": [
+    {
+      "prompt": "Prime Agent 外部 /refine 的结果在此状态是什么？",
+      "answer": "未实跑；只有版本核对和补测步骤，不能把计划当成已验证结论。"
+    }
+  ],
+  "source_files": [
+    "lab/"
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "step_id": "s6",
+  "track": "main",
+  "title": "脱敏离线 replay",
+  "command": "node cli.mjs p1-demo",
+  "input_summary": "真实版式脱敏后由 extract 解析，结果与冻结契约对账。",
+  "output": {
+    "inputs": [
+      "<tmp>/ccb.xls",
+      "<tmp>/cmb.xlsx"
+    ],
+    "extract": {
+      "summary": {
+        "transactions": 7,
+        "payments": 3,
+        "incomes": 2,
+        "fees": 2,
+        "taxes": 0,
+        "total_amount": 6260
+      },
+      "grade": {
+        "status": "pass",
+        "mismatches": []
+      }
+    },
+    "format": {
+      "iterations": [
+        {
+          "status": "accepted",
+          "families": [
+            "ccb-real"
+          ],
+          "before": 0,
+          "after": 1,
+          "regressions": []
+        },
+        {
+          "status": "accepted",
+          "families": [
+            "cmb-real"
+          ],
+          "before": 0,
+          "after": 1,
+          "regressions": []
+        }
+      ],
+      "blind": [
+        {
+          "version": "A0",
+          "correct": 0,
+          "total": 2,
+          "rows": [
+            {
+              "id": "ccb-real-blind",
+              "status": "no_adapter"
+            },
+            {
+              "id": "cmb-real-blind",
+              "status": "no_adapter"
+            }
+          ]
+        },
+        {
+          "version": "A1",
+          "correct": 1,
+          "total": 2,
+          "rows": [
+            {
+              "id": "ccb-real-blind",
+              "status": "pass"
+            },
+            {
+              "id": "cmb-real-blind",
+              "status": "no_adapter"
+            }
+          ]
+        },
+        {
+          "version": "A2",
+          "correct": 2,
+          "total": 2,
+          "rows": [
+            {
+              "id": "ccb-real-blind",
+              "status": "pass"
+            },
+            {
+              "id": "cmb-real-blind",
+              "status": "pass"
+            }
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "baseline": "A0",
+          "candidate": "A1",
+          "wins": 1,
+          "losses": 0,
+          "ties": 1
+        },
+        {
+          "baseline": "A1",
+          "candidate": "A2",
+          "wins": 1,
+          "losses": 0,
+          "ties": 1
+        }
+      ]
+    }
+  },
+  "concepts": [
+    "desensitization",
+    "extract",
+    "replay"
+  ],
+  "checkpoints": [
+    {
+      "prompt": "P1 的夹具保留了什么真实信息？",
+      "answer": "只保留列数、列序、表头行、日期编码和借贷分列等版式结构。"
+    },
+    {
+      "prompt": "extract 对账通过是否等于业务正确？",
+      "answer": "不等于；它只验证脱敏后的解析契约与冻结记录一致，不接真实主数据和审批。"
+    }
+  ],
+  "source_files": [
+    "cli.mjs"
+  ]
+}

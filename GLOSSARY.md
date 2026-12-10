@@ -31,3 +31,17 @@ _Avoid_: classification, scoring, patch generation
 **Improvement Candidate**:
 A bounded, verifiable change proposal produced from a Handoff Package and reviewed before it can affect the Payment Agent.
 _Avoid_: patch, hotfix, deploy
+
+## Learning Interface
+
+**Learning Step**:
+One bounded stage in a guided track that connects a command, an artifact snapshot and a checkpoint to a specific RSI concept.
+_Avoid_: tutorial page, lesson, chapter
+
+**Guided Track**:
+An ordered set of Learning Steps that demonstrates one coherent RSI loop without claiming an external benchmark result.
+_Avoid_: course, curriculum, benchmark
+
+**Artifact Snapshot**:
+A committed, desensitized JSON record of a command's inputs and outputs used by a Learning Step.
+_Avoid_: log dump, live result, fixture binary

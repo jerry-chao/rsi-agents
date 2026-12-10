@@ -106,7 +106,19 @@ node --test handoff.test.mjs
 
 本仓库**只接受脱敏后的合成信息**：不提交原始流水/付款表、真实主体、账号、单据号或凭据；规则见 [SECURITY.md](SECURITY.md)。`.github/workflows/security.yml` 在每次 push / PR 上运行 `tools/security-check.mjs` 与 `gitleaks`，拦截二进制业务文件、连续长数字串和疑似 secret，并重跑全部 RSI 测试；每周一还会扫描完整 Git 历史。仓库侧还需按 [SECURITY.md](SECURITY.md) 打开 Secret scanning、Push protection 和分支保护。
 
-## 10. RSI 学习与评测资料
+## 10. 网页分步学习
+
+`web/` 是一个零依赖、只读的静态学习界面：8 步主线覆盖规则演化、格式适配、脱敏 replay 与 handoff；8 步进阶覆盖 `lab/` 四周八步，并明确标记未实跑的 Prime Agent 外部实验。数据来自 `web/data/` 中已提交的 Artifact Snapshot，不执行命令、不调用模型、不保存业务数据。
+
+```sh
+node tools/export-web-snapshots.mjs   # 显式刷新快照时使用
+node tools/serve-web.mjs              # http://127.0.0.1:4327/
+node --test web.test.mjs
+```
+
+也可直接用浏览器打开 `web/index.html`。设计见 `docs/adr/0002-static-learning-web-ui.md`，术语见 `GLOSSARY.md`。
+
+## 11. RSI 学习与评测资料
 
 - [RSI 理论导读、核心论文与中文版核验](docs/rsi-papers/README.md)：先梳理「改了什么、是否保留、改进机制是否变强」这三层概念，再用这个原型检验具体假设。
 - [RSI 四周学习路线](docs/rsi-learning-roadmap.md)：从固定评分器和基线开始，逐步练习反馈重试、RLM 对照、策略晋级和回滚；也收录了 Prime Agent、GEPA、SkillOpt 和 Awesome RSI 的选用建议。

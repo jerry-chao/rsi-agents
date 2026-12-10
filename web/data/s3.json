@@ -1,0 +1,344 @@
+{
+  "schema_version": "1.0",
+  "step_id": "s3",
+  "track": "main",
+  "title": "拒绝与盲测",
+  "command": "node cli.mjs demo",
+  "input_summary": "坏候选因逐题回归被拒绝；冻结版本在留出集上配对比较。",
+  "output": {
+    "iterations": [
+      {
+        "type": "refine",
+        "parent": "H0",
+        "feedbackIds": [
+          "d11",
+          "d12",
+          "d13"
+        ],
+        "selectionIds": [
+          "s11",
+          "s12"
+        ],
+        "proposal": {
+          "rule": "payee_not_master",
+          "evidenceIds": [
+            "d11",
+            "d12"
+          ]
+        },
+        "before": 1,
+        "after": 2,
+        "total": 2,
+        "regressions": [],
+        "status": "accepted",
+        "version": "H1"
+      },
+      {
+        "type": "refine",
+        "parent": "H1",
+        "feedbackIds": [
+          "d21",
+          "d22",
+          "d23"
+        ],
+        "selectionIds": [
+          "s21",
+          "s22",
+          "s23"
+        ],
+        "proposal": {
+          "rule": "subject_unknown",
+          "evidenceIds": [
+            "d21",
+            "d22"
+          ]
+        },
+        "before": 1,
+        "after": 3,
+        "total": 3,
+        "regressions": [],
+        "status": "accepted",
+        "version": "H2"
+      },
+      {
+        "type": "refine",
+        "parent": "H2",
+        "feedbackIds": [
+          "d31",
+          "d32"
+        ],
+        "selectionIds": [
+          "s31",
+          "s32",
+          "s33"
+        ],
+        "proposal": {
+          "rule": "company_conflict",
+          "evidenceIds": [
+            "d31",
+            "d32"
+          ]
+        },
+        "before": 1,
+        "after": 2,
+        "total": 3,
+        "regressions": [
+          "s32"
+        ],
+        "status": "rejected"
+      }
+    ],
+    "blind": {
+      "results": [
+        {
+          "version": "H0",
+          "correct": 5,
+          "total": 8,
+          "rows": [
+            {
+              "id": "t1",
+              "expected": "accept",
+              "decision": "accept",
+              "correct": true,
+              "reason": "主体已确认且必需字段齐全，可提交审批"
+            },
+            {
+              "id": "t2",
+              "expected": "review",
+              "decision": "accept",
+              "correct": false,
+              "reason": "主体已确认且必需字段齐全，可提交审批"
+            },
+            {
+              "id": "t3",
+              "expected": "review",
+              "decision": "accept",
+              "correct": false,
+              "reason": "主体已确认且必需字段齐全，可提交审批"
+            },
+            {
+              "id": "t4",
+              "expected": "reject",
+              "decision": "reject",
+              "correct": true,
+              "reason": "该公司版式暂未接入自动出单"
+            },
+            {
+              "id": "t5",
+              "expected": "review",
+              "decision": "review",
+              "correct": true,
+              "reason": "付款主体未知，请确认 1 主体甲 / 2 主体乙 / 3 主体丙"
+            },
+            {
+              "id": "t6",
+              "expected": "review",
+              "decision": "accept",
+              "correct": false,
+              "reason": "主体已确认且必需字段齐全，可提交审批"
+            },
+            {
+              "id": "t7",
+              "expected": "accept",
+              "decision": "accept",
+              "correct": true,
+              "reason": "主体已确认且必需字段齐全，可提交审批"
+            },
+            {
+              "id": "t8",
+              "expected": "reject",
+              "decision": "reject",
+              "correct": true,
+              "reason": "缺少收款人或金额，不按付款单处理"
+            }
+          ]
+        },
+        {
+          "version": "H1",
+          "correct": 7,
+          "total": 8,
+          "rows": [
+            {
+              "id": "t1",
+              "expected": "accept",
+              "decision": "accept",
+              "correct": true,
+              "reason": "主体已确认且必需字段齐全，可提交审批"
+            },
+            {
+              "id": "t2",
+              "expected": "review",
+              "decision": "review",
+              "correct": true,
+              "reason": "待核实：收款人不在主数据，开户行或账号需人工确认"
+            },
+            {
+              "id": "t3",
+              "expected": "review",
+              "decision": "accept",
+              "correct": false,
+              "reason": "主体已确认且必需字段齐全，可提交审批"
+            },
+            {
+              "id": "t4",
+              "expected": "reject",
+              "decision": "reject",
+              "correct": true,
+              "reason": "该公司版式暂未接入自动出单"
+            },
+            {
+              "id": "t5",
+              "expected": "review",
+              "decision": "review",
+              "correct": true,
+              "reason": "付款主体未知，请确认 1 主体甲 / 2 主体乙 / 3 主体丙"
+            },
+            {
+              "id": "t6",
+              "expected": "review",
+              "decision": "review",
+              "correct": true,
+              "reason": "待核实：收款人不在主数据，开户行或账号需人工确认"
+            },
+            {
+              "id": "t7",
+              "expected": "accept",
+              "decision": "accept",
+              "correct": true,
+              "reason": "主体已确认且必需字段齐全，可提交审批"
+            },
+            {
+              "id": "t8",
+              "expected": "reject",
+              "decision": "reject",
+              "correct": true,
+              "reason": "缺少收款人或金额，不按付款单处理"
+            }
+          ]
+        },
+        {
+          "version": "H2",
+          "correct": 8,
+          "total": 8,
+          "rows": [
+            {
+              "id": "t1",
+              "expected": "accept",
+              "decision": "accept",
+              "correct": true,
+              "reason": "主体已确认且必需字段齐全，可提交审批"
+            },
+            {
+              "id": "t2",
+              "expected": "review",
+              "decision": "review",
+              "correct": true,
+              "reason": "待核实：收款人不在主数据，开户行或账号需人工确认"
+            },
+            {
+              "id": "t3",
+              "expected": "review",
+              "decision": "review",
+              "correct": true,
+              "reason": "待核实：会计科目不在既定的 10 项内"
+            },
+            {
+              "id": "t4",
+              "expected": "reject",
+              "decision": "reject",
+              "correct": true,
+              "reason": "该公司版式暂未接入自动出单"
+            },
+            {
+              "id": "t5",
+              "expected": "review",
+              "decision": "review",
+              "correct": true,
+              "reason": "付款主体未知，请确认 1 主体甲 / 2 主体乙 / 3 主体丙"
+            },
+            {
+              "id": "t6",
+              "expected": "review",
+              "decision": "review",
+              "correct": true,
+              "reason": "待核实：收款人不在主数据，开户行或账号需人工确认"
+            },
+            {
+              "id": "t7",
+              "expected": "accept",
+              "decision": "accept",
+              "correct": true,
+              "reason": "主体已确认且必需字段齐全，可提交审批"
+            },
+            {
+              "id": "t8",
+              "expected": "reject",
+              "decision": "reject",
+              "correct": true,
+              "reason": "缺少收款人或金额，不按付款单处理"
+            }
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "baseline": "H0",
+          "candidate": "H1",
+          "wins": 2,
+          "losses": 0,
+          "ties": 6
+        },
+        {
+          "baseline": "H1",
+          "candidate": "H2",
+          "wins": 1,
+          "losses": 0,
+          "ties": 7
+        }
+      ]
+    },
+    "rollbackExample": {
+      "before": {
+        "id": "inbox-2",
+        "sheetName": "inbox-2 运费 ￥2810.00",
+        "company": "ruishan",
+        "version": "H2",
+        "decision": "review",
+        "reason": "待核实：会计科目不在既定的 10 项内",
+        "evidence": [
+          {
+            "rule": "subject_unknown",
+            "subject": "生产成本-包装费用"
+          }
+        ]
+      },
+      "after": {
+        "id": "inbox-2",
+        "sheetName": "inbox-2 运费 ￥2810.00",
+        "company": "ruishan",
+        "version": "H1",
+        "decision": "accept",
+        "reason": "主体已确认且必需字段齐全，可提交审批",
+        "evidence": []
+      }
+    }
+  },
+  "concepts": [
+    "regression",
+    "blind_eval",
+    "holdout"
+  ],
+  "checkpoints": [
+    {
+      "prompt": "“不要求驻场”这类反例在付款实验里对应什么？",
+      "answer": "公司间代付：主数据里的公司字段是收款方公司，不是付款方；一刀切会误伤合法付款。"
+    },
+    {
+      "prompt": "留出集为什么不能给 refiner 看？",
+      "answer": "它只用于冻结版本的最终配对比较，防止按测试结果反向调候选。"
+    }
+  ],
+  "source_files": [
+    "cli.mjs"
+  ]
+}

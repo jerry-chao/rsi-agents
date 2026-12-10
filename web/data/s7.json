@@ -1,0 +1,516 @@
+{
+  "schema_version": "1.0",
+  "step_id": "s7",
+  "track": "main",
+  "title": "澄清与脱敏交接",
+  "command": "node cli.mjs handoff-demo",
+  "input_summary": "先澄清，再脱敏，只传白名单失败。",
+  "output": {
+    "schema_version": "1.0",
+    "threshold": 0.7,
+    "results": [
+      {
+        "id": "h1",
+        "trigger": "need_company_unresolved",
+        "dropped": [
+          "sensitive"
+        ],
+        "triage": {
+          "trigger": "need_company_unresolved",
+          "escalate": true,
+          "reason_code": "clarification_unresolved",
+          "confidence": 0.92
+        },
+        "decision": {
+          "decision": "handoff",
+          "reasons": []
+        },
+        "package": {
+          "schema_version": "1.0",
+          "trigger": "need_company_unresolved",
+          "payment_agent_version": "payment@demo",
+          "evaluator_version": "rsi-agents@demo",
+          "shape": {
+            "sheet_count": 2,
+            "header_row": 1,
+            "detected_fields": [
+              "date",
+              "amount",
+              "payee",
+              "balance"
+            ],
+            "date_format": "compact_time",
+            "debit_credit_split": true
+          },
+          "counts": {
+            "payments": 12,
+            "incomes": 3,
+            "fees": 2,
+            "taxes": 0
+          },
+          "clarification": {
+            "question_codes": [
+              "company"
+            ],
+            "answer_codes": [
+              "unrecognized"
+            ],
+            "unresolved": true
+          },
+          "error_code": "NO_ALIAS",
+          "triage": {
+            "engine": "mock",
+            "reason_code": "clarification_unresolved",
+            "confidence": 0.92
+          }
+        },
+        "validation": {
+          "ok": true,
+          "problems": []
+        },
+        "candidate": {
+          "schema_version": "1.0",
+          "based_on": "<uuid>",
+          "surface": "L1",
+          "change_kind": "company_alias_rule",
+          "written_to": null,
+          "requires_human_review": true
+        },
+        "evaluation": {
+          "schema_version": "1.0",
+          "status": "demo_only",
+          "based_on": "<uuid>",
+          "surface": "L1",
+          "before": 12,
+          "after": 12,
+          "regressions": [],
+          "rollback": {
+            "available": true,
+            "action": "discard_candidate"
+          },
+          "note": "candidate 未写入 general-agents，未部署"
+        }
+      },
+      {
+        "id": "h2",
+        "trigger": "unsupported_company",
+        "dropped": [
+          "sensitive"
+        ],
+        "triage": {
+          "trigger": "unsupported_company",
+          "escalate": true,
+          "reason_code": "unsupported_layout",
+          "confidence": 0.92
+        },
+        "decision": {
+          "decision": "handoff",
+          "reasons": []
+        },
+        "package": {
+          "schema_version": "1.0",
+          "trigger": "unsupported_company",
+          "payment_agent_version": "payment@demo",
+          "evaluator_version": "rsi-agents@demo",
+          "shape": {
+            "sheet_count": 2,
+            "header_row": 1,
+            "detected_fields": [
+              "date",
+              "amount",
+              "payee",
+              "balance"
+            ],
+            "date_format": "compact_time",
+            "debit_credit_split": true
+          },
+          "counts": {
+            "payments": 12,
+            "incomes": 3,
+            "fees": 2,
+            "taxes": 0
+          },
+          "clarification": {
+            "question_codes": [
+              "company"
+            ],
+            "answer_codes": [
+              "jinhua"
+            ],
+            "unresolved": true
+          },
+          "error_code": "LAYOUT_UNSUPPORTED",
+          "triage": {
+            "engine": "mock",
+            "reason_code": "unsupported_layout",
+            "confidence": 0.92
+          }
+        },
+        "validation": {
+          "ok": true,
+          "problems": []
+        },
+        "candidate": {
+          "schema_version": "1.0",
+          "based_on": "<uuid>",
+          "surface": "L0",
+          "change_kind": "layout_adapter",
+          "written_to": null,
+          "requires_human_review": true
+        },
+        "evaluation": {
+          "schema_version": "1.0",
+          "status": "demo_only",
+          "based_on": "<uuid>",
+          "surface": "L0",
+          "before": 12,
+          "after": 12,
+          "regressions": [],
+          "rollback": {
+            "available": true,
+            "action": "discard_candidate"
+          },
+          "note": "candidate 未写入 general-agents，未部署"
+        }
+      },
+      {
+        "id": "h3",
+        "trigger": "parse_error_allowlisted",
+        "dropped": [
+          "sensitive"
+        ],
+        "triage": {
+          "trigger": "parse_error_allowlisted",
+          "escalate": true,
+          "reason_code": "allowlisted_parse_error",
+          "confidence": 0.92
+        },
+        "decision": {
+          "decision": "handoff",
+          "reasons": []
+        },
+        "package": {
+          "schema_version": "1.0",
+          "trigger": "parse_error_allowlisted",
+          "payment_agent_version": "payment@demo",
+          "evaluator_version": "rsi-agents@demo",
+          "shape": {
+            "sheet_count": 2,
+            "header_row": null,
+            "detected_fields": [],
+            "date_format": "unknown",
+            "debit_credit_split": false
+          },
+          "counts": {
+            "payments": 12,
+            "incomes": 3,
+            "fees": 2,
+            "taxes": 0
+          },
+          "clarification": {
+            "question_codes": [
+              "company"
+            ],
+            "answer_codes": [
+              "unrecognized"
+            ],
+            "unresolved": true
+          },
+          "error_code": "DUMP_TIMEOUT",
+          "triage": {
+            "engine": "mock",
+            "reason_code": "allowlisted_parse_error",
+            "confidence": 0.92
+          }
+        },
+        "validation": {
+          "ok": true,
+          "problems": []
+        },
+        "candidate": {
+          "schema_version": "1.0",
+          "based_on": "<uuid>",
+          "surface": "L0",
+          "change_kind": "field_alias",
+          "written_to": null,
+          "requires_human_review": true
+        },
+        "evaluation": {
+          "schema_version": "1.0",
+          "status": "demo_only",
+          "based_on": "<uuid>",
+          "surface": "L0",
+          "before": 12,
+          "after": 12,
+          "regressions": [],
+          "rollback": {
+            "available": true,
+            "action": "discard_candidate"
+          },
+          "note": "candidate 未写入 general-agents，未部署"
+        }
+      },
+      {
+        "id": "h4",
+        "trigger": "not_payment_after_clarification",
+        "dropped": [
+          "sensitive"
+        ],
+        "triage": {
+          "trigger": "not_payment_after_clarification",
+          "escalate": true,
+          "reason_code": "not_payment_conflict",
+          "confidence": 0.92
+        },
+        "decision": {
+          "decision": "handoff",
+          "reasons": []
+        },
+        "package": {
+          "schema_version": "1.0",
+          "trigger": "not_payment_after_clarification",
+          "payment_agent_version": "payment@demo",
+          "evaluator_version": "rsi-agents@demo",
+          "shape": {
+            "sheet_count": 2,
+            "header_row": 1,
+            "detected_fields": [
+              "date",
+              "amount",
+              "payee",
+              "balance"
+            ],
+            "date_format": "compact_time",
+            "debit_credit_split": true
+          },
+          "counts": {
+            "payments": 12,
+            "incomes": 3,
+            "fees": 2,
+            "taxes": 0
+          },
+          "clarification": {
+            "question_codes": [
+              "is_payment"
+            ],
+            "answer_codes": [
+              "confirmed"
+            ],
+            "unresolved": true
+          },
+          "error_code": "NOT_RECOGNIZED",
+          "triage": {
+            "engine": "mock",
+            "reason_code": "not_payment_conflict",
+            "confidence": 0.92
+          }
+        },
+        "validation": {
+          "ok": true,
+          "problems": []
+        },
+        "candidate": {
+          "schema_version": "1.0",
+          "based_on": "<uuid>",
+          "surface": "L1",
+          "change_kind": "review_rule",
+          "written_to": null,
+          "requires_human_review": true
+        },
+        "evaluation": {
+          "schema_version": "1.0",
+          "status": "demo_only",
+          "based_on": "<uuid>",
+          "surface": "L1",
+          "before": 12,
+          "after": 12,
+          "regressions": [],
+          "rollback": {
+            "available": true,
+            "action": "discard_candidate"
+          },
+          "note": "candidate 未写入 general-agents，未部署"
+        }
+      },
+      {
+        "id": "h5",
+        "trigger": "decision_backfill_mismatch",
+        "dropped": [
+          "sensitive"
+        ],
+        "triage": {
+          "trigger": "decision_backfill_mismatch",
+          "escalate": true,
+          "reason_code": "decision_mismatch",
+          "confidence": 0.92
+        },
+        "decision": {
+          "decision": "handoff",
+          "reasons": []
+        },
+        "package": {
+          "schema_version": "1.0",
+          "trigger": "decision_backfill_mismatch",
+          "payment_agent_version": "payment@demo",
+          "evaluator_version": "rsi-agents@demo",
+          "shape": {
+            "sheet_count": 2,
+            "header_row": 1,
+            "detected_fields": [
+              "date",
+              "amount",
+              "payee",
+              "balance"
+            ],
+            "date_format": "compact_time",
+            "debit_credit_split": true
+          },
+          "counts": {
+            "payments": 8,
+            "incomes": 1,
+            "fees": 1,
+            "taxes": 0
+          },
+          "clarification": {
+            "question_codes": [
+              "company"
+            ],
+            "answer_codes": [
+              "unrecognized"
+            ],
+            "unresolved": true
+          },
+          "error_code": "NO_MATCHING_PAYMENT",
+          "triage": {
+            "engine": "mock",
+            "reason_code": "decision_mismatch",
+            "confidence": 0.92
+          }
+        },
+        "validation": {
+          "ok": true,
+          "problems": []
+        },
+        "candidate": {
+          "schema_version": "1.0",
+          "based_on": "<uuid>",
+          "surface": "L1",
+          "change_kind": "content_key_rule",
+          "written_to": null,
+          "requires_human_review": true
+        },
+        "evaluation": {
+          "schema_version": "1.0",
+          "status": "demo_only",
+          "based_on": "<uuid>",
+          "surface": "L1",
+          "before": 8,
+          "after": 8,
+          "regressions": [],
+          "rollback": {
+            "available": true,
+            "action": "discard_candidate"
+          },
+          "note": "candidate 未写入 general-agents，未部署"
+        }
+      },
+      {
+        "id": "h6",
+        "trigger": "format_schema_unknown",
+        "dropped": [
+          "sensitive"
+        ],
+        "triage": {
+          "trigger": "format_schema_unknown",
+          "escalate": true,
+          "reason_code": "unknown_schema",
+          "confidence": 0.92
+        },
+        "decision": {
+          "decision": "handoff",
+          "reasons": []
+        },
+        "package": {
+          "schema_version": "1.0",
+          "trigger": "format_schema_unknown",
+          "payment_agent_version": "payment@demo",
+          "evaluator_version": "rsi-agents@demo",
+          "shape": {
+            "sheet_count": 1,
+            "header_row": null,
+            "detected_fields": [
+              "amount"
+            ],
+            "date_format": "unknown",
+            "debit_credit_split": false
+          },
+          "counts": {
+            "payments": 12,
+            "incomes": 3,
+            "fees": 2,
+            "taxes": 0
+          },
+          "clarification": {
+            "question_codes": [
+              "company"
+            ],
+            "answer_codes": [
+              "unrecognized"
+            ],
+            "unresolved": true
+          },
+          "error_code": "SCHEMA_UNKNOWN",
+          "triage": {
+            "engine": "mock",
+            "reason_code": "unknown_schema",
+            "confidence": 0.92
+          }
+        },
+        "validation": {
+          "ok": true,
+          "problems": []
+        },
+        "candidate": {
+          "schema_version": "1.0",
+          "based_on": "<uuid>",
+          "surface": "L0",
+          "change_kind": "format_adapter",
+          "written_to": null,
+          "requires_human_review": true
+        },
+        "evaluation": {
+          "schema_version": "1.0",
+          "status": "demo_only",
+          "based_on": "<uuid>",
+          "surface": "L0",
+          "before": 12,
+          "after": 12,
+          "regressions": [],
+          "rollback": {
+            "available": true,
+            "action": "discard_candidate"
+          },
+          "note": "candidate 未写入 general-agents，未部署"
+        }
+      }
+    ]
+  },
+  "concepts": [
+    "clarification_gate",
+    "redaction",
+    "handoff_trigger"
+  ],
+  "checkpoints": [
+    {
+      "prompt": "Clarification Gate 在 handoff 前做什么？",
+      "answer": "先向申请人提出结构化澄清；只有一轮澄清后仍失败才生成交接包。"
+    },
+    {
+      "prompt": "哪些内容禁止进入 HandoffPackage？",
+      "answer": "原始工作簿、真实 sheet 名、收款人/账号、身份标识、本地路径和原始错误文本。"
+    }
+  ],
+  "source_files": [
+    "cli.mjs"
+  ]
+}

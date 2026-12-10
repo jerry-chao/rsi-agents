@@ -4,5 +4,6 @@
 /handoff-packages/
 /.delta/
 /docs/rsi-papers/pdfs/
+/docs/rsi-papers/translations/
 /*.xls
 /*.xlsx

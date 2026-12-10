@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "title": "RSI 分步学习",
+  "tracks": [
+    {
+      "id": "main",
+      "title": "主线：完整闭环",
+      "summary": "八步走完规则学习、格式适配、脱敏 replay 与双 agent 交接；每一步都有已跑通的 artifact snapshot。",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "基线：固定门槛",
+          "status": "implemented"
+        },
+        {
+          "id": "s2",
+          "title": "反馈到晋级",
+          "status": "implemented"
+        },
+        {
+          "id": "s3",
+          "title": "拒绝与盲测",
+          "status": "implemented"
+        },
+        {
+          "id": "s4",
+          "title": "回滚与审计",
+          "status": "implemented"
+        },
+        {
+          "id": "s5",
+          "title": "新格式适配器",
+          "status": "implemented"
+        },
+        {
+          "id": "s6",
+          "title": "脱敏离线 replay",
+          "status": "implemented"
+        },
+        {
+          "id": "s7",
+          "title": "澄清与脱敏交接",
+          "status": "implemented"
+        },
+        {
+          "id": "s8",
+          "title": "triage 到改进候选",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "advanced",
+      "title": "进阶：四周八步",
+      "summary": "lab/ 的独立练习；mock 结果不代表外部有效性，Prime Agent 外部实验尚未实跑。",
+      "steps": [
+        {
+          "id": "a1",
+          "title": "评分器与正反例",
+          "status": "implemented_mock"
+        },
+        {
+          "id": "a2",
+          "title": "冻结 H0 与轨迹",
+          "status": "implemented_mock"
+        },
+        {
+          "id": "a3",
+          "title": "反馈重试与对照",
+          "status": "implemented_mock"
+        },
+        {
+          "id": "a4",
+          "title": "上下文消融",
+          "status": "implemented_mock"
+        },
+        {
+          "id": "a5",
+          "title": "版本化 refiner",
+          "status": "implemented_mock"
+        },
+        {
+          "id": "a6",
+          "title": "两代带对照演化",
+          "status": "implemented_mock"
+        },
+        {
+          "id": "a7",
+          "title": "Prime Agent 补测（未实跑）",
+          "status": "not_run"
+        },
+        {
+          "id": "a8",
+          "title": "留出与消融报告",
+          "status": "implemented_mock"
+        }
+      ]
+    }
+  ]
+}

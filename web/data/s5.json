@@ -1,0 +1,241 @@
+{
+  "schema_version": "1.0",
+  "step_id": "s5",
+  "track": "main",
+  "title": "新格式适配器",
+  "command": "node cli.mjs format-demo",
+  "input_summary": "新格式的列映射由验证器决定能否晋级。",
+  "output": {
+    "iterations": [
+      {
+        "type": "adapter_refine",
+        "parent": "A0",
+        "teachIds": [
+          "ccb-teach"
+        ],
+        "selectionIds": [
+          "ccb-select"
+        ],
+        "proposal": {
+          "ccb": {
+            "headerRow": 0,
+            "fields": {
+              "date": 0,
+              "amount": 1,
+              "payee": 3,
+              "summary": 4,
+              "balance": 2
+            },
+            "transforms": {
+              "date": "plain",
+              "amount": "plain",
+              "payee": "plain",
+              "summary": "plain",
+              "balance": "plain"
+            }
+          }
+        },
+        "before": 0,
+        "after": 1,
+        "total": 1,
+        "regressions": [],
+        "status": "accepted",
+        "version": "A1"
+      },
+      {
+        "type": "adapter_refine",
+        "parent": "A1",
+        "teachIds": [
+          "icbc-teach"
+        ],
+        "selectionIds": [
+          "icbc-select"
+        ],
+        "proposal": {
+          "icbc": {
+            "headerRow": 1,
+            "fields": {
+              "date": 0,
+              "amount": 1,
+              "payee": 3,
+              "summary": 4,
+              "balance": 2
+            },
+            "transforms": {
+              "date": "compact",
+              "amount": "negative",
+              "payee": "plain",
+              "summary": "plain",
+              "balance": "plain"
+            }
+          }
+        },
+        "before": 0,
+        "after": 1,
+        "total": 1,
+        "regressions": [],
+        "status": "accepted",
+        "version": "A2"
+      }
+    ],
+    "blind": {
+      "results": [
+        {
+          "version": "A0",
+          "correct": 0,
+          "total": 3,
+          "rows": [
+            {
+              "id": "ccb-blind",
+              "family": "ccb",
+              "status": "no_adapter",
+              "correct": false
+            },
+            {
+              "id": "icbc-blind",
+              "family": "icbc",
+              "status": "no_adapter",
+              "correct": false
+            },
+            {
+              "id": "bocom-blind",
+              "family": "bocom",
+              "status": "no_adapter",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "version": "A1",
+          "correct": 1,
+          "total": 3,
+          "rows": [
+            {
+              "id": "ccb-blind",
+              "family": "ccb",
+              "status": "pass",
+              "correct": true,
+              "totals": {
+                "pay": 5600,
+                "fee": 20,
+                "tax": 0,
+                "receive": 1000,
+                "closing": 65380
+              }
+            },
+            {
+              "id": "icbc-blind",
+              "family": "icbc",
+              "status": "no_adapter",
+              "correct": false
+            },
+            {
+              "id": "bocom-blind",
+              "family": "bocom",
+              "status": "no_adapter",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "version": "A2",
+          "correct": 2,
+          "total": 3,
+          "rows": [
+            {
+              "id": "ccb-blind",
+              "family": "ccb",
+              "status": "pass",
+              "correct": true,
+              "totals": {
+                "pay": 5600,
+                "fee": 20,
+                "tax": 0,
+                "receive": 1000,
+                "closing": 65380
+              }
+            },
+            {
+              "id": "icbc-blind",
+              "family": "icbc",
+              "status": "pass",
+              "correct": true,
+              "totals": {
+                "pay": 2200,
+                "fee": 5,
+                "tax": 0,
+                "receive": 0,
+                "closing": 7795
+              }
+            },
+            {
+              "id": "bocom-blind",
+              "family": "bocom",
+              "status": "no_adapter",
+              "correct": false
+            }
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "baseline": "A0",
+          "candidate": "A1",
+          "wins": 1,
+          "losses": 0,
+          "ties": 2
+        },
+        {
+          "baseline": "A1",
+          "candidate": "A2",
+          "wins": 1,
+          "losses": 0,
+          "ties": 2
+        }
+      ]
+    },
+    "oneShotControl": {
+      "adapters": [
+        "ccb",
+        "icbc"
+      ],
+      "blind": [
+        {
+          "id": "ccb-blind",
+          "status": "pass"
+        },
+        {
+          "id": "icbc-blind",
+          "status": "pass"
+        },
+        {
+          "id": "bocom-blind",
+          "status": "no_adapter"
+        }
+      ]
+    },
+    "rollbackExample": {
+      "case": "icbc-blind",
+      "before": "pass",
+      "after": "no_adapter"
+    }
+  },
+  "concepts": [
+    "adapter",
+    "balance_chain",
+    "hard_gate"
+  ],
+  "checkpoints": [
+    {
+      "prompt": "适配器归纳为什么不能只靠表头文字？",
+      "answer": "同一家族的新导出会改标题行和表头名；真实起点由可成功变换的数据行定位。"
+    },
+    {
+      "prompt": "列映射错了为什么必须失败？",
+      "answer": "余额链、合计和剔除口径是硬门槛；猜一个近似映射会把错误金额带进付款单。"
+    }
+  ],
+  "source_files": [
+    "cli.mjs"
+  ]
+}

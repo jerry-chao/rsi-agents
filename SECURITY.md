@@ -33,7 +33,7 @@
 
 ```sh
 node tools/security-check.mjs
-node --test agent.test.mjs format.test.mjs p1.test.mjs handoff.test.mjs lab/*.test.mjs
+node --test agent.test.mjs format.test.mjs p1.test.mjs handoff.test.mjs web.test.mjs lab/*.test.mjs
 # 如果本机安装了 gitleaks：gitleaks detect --source . --config .gitleaks.toml --redact
 ```
 

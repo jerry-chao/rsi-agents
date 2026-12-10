@@ -26,6 +26,7 @@
 
 - **自研检查**：业务范围（原始工作簿扩展名、连续长数字、合成主体约束）由 `tools/security-check.mjs` 覆盖；它扫描 Git 跟踪文件，不会读取本地被忽略的原始工作簿。
 - **gitleaks**：泄露 Key 的扫描器，配置见 `.gitleaks.toml`，开启默认规则并追加业务规则；workflow 使用 `fetch-depth: 0` 扫完整历史。
+- **局域网静态服务**：`tools/serve-web.mjs` 默认监听 `0.0.0.0:4327`，便于同一网络访问。它只提供 `web/` 下的只读静态文件，没有鉴权、上传、API、写文件或命令执行；页面只包含已提交合成快照。不要把数据目录换成真实业务文件，也不要在公网暴露该端口；需要本机独用时设置 `RSI_WEB_HOST=127.0.0.1`。
 - **GitHub 原生能力（需仓库管理员手动开启）**：在 `Settings → Code security and analysis` 启用 **Secret scanning** 与 **Push protection**；分支保护要求 `verify` 和 `gitleaks` 两个 status check 通过后才允许合并。若仓库转入组织，`gitleaks-action` 可能需要配置 `GITLEAKS_LICENSE` Secret。
 - **没有做到**：持续运行时监控、自动撤销已泄露凭据、依赖漏洞扫描（Dependabot/OSV）和 SAST；这些需要另行启用。
 

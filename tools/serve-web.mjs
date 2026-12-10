@@ -1,4 +1,4 @@
-// Local-only static server for web/. No API, no upload, no caching, no traversal.
+// LAN-accessible static server for web/. No API, no upload, no caching, no traversal.
 import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(fileURLToPath(new URL('../web/', import.meta.url)));
 const PORT = Number(process.argv[2] ?? process.env.PORT ?? 4327);
+const HOST = process.env.RSI_WEB_HOST ?? '0.0.0.0';
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -29,13 +30,22 @@ const server = createServer(async (request, response) => {
     response.writeHead(200, {
       'content-type': TYPES[extname(file)] ?? 'application/octet-stream',
       'cache-control': 'no-store',
+      'x-content-type-options': 'nosniff',
+      'referrer-policy': 'no-referrer',
+      'content-security-policy': "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'",
     });
     createReadStream(file).pipe(response);
   } catch {
-    response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' }).end('not found');
+    response.writeHead(404, {
+      'content-type': 'text/plain; charset=utf-8',
+      'cache-control': 'no-store',
+      'x-content-type-options': 'nosniff',
+      'referrer-policy': 'no-referrer',
+      'content-security-policy': "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'",
+    }).end('not found');
   }
 });
 
-server.listen(PORT, '127.0.0.1', () => {
-  process.stdout.write(`RSI learning UI: http://127.0.0.1:${PORT}/\n`);
+server.listen(PORT, HOST, () => {
+  process.stdout.write(`RSI learning UI: http://${HOST}:${PORT}/ (LAN access enabled)\n`);
 });

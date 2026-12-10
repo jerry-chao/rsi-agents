@@ -74,3 +74,13 @@ test('static assets are self-contained and keyboard accessible', async () => {
   assert.match(js, /localStorage/);
   assert.doesNotMatch(html + css + js, /https?:\/\/cdn\./i);
 });
+
+test('static server binds LAN address with read-only hardening', async () => {
+  const source = await readFile(join(ROOT, 'tools', 'serve-web.mjs'), 'utf8');
+  assert.match(source, /RSI_WEB_HOST \?\? '0\.0\.0\.0'/);
+  assert.match(source, /server\.listen\(PORT, HOST/);
+  assert.match(source, /file\.startsWith\(ROOT \+ sep\)/);
+  assert.match(source, /x-content-type-options/);
+  assert.match(source, /connect-src 'none'/);
+  assert.doesNotMatch(source, /app\.post|req\.on\('data'/);
+});

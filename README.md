@@ -112,7 +112,7 @@ node --test handoff.test.mjs
 
 ```sh
 node tools/export-web-snapshots.mjs   # 显式刷新快照时使用
-node tools/serve-web.mjs              # 默认 0.0.0.0:4327，局域网可访问；RSI_WEB_HOST=127.0.0.1 可收紧
+node tools/serve-web.mjs              # 默认 0.0.0.0:4327；UFW 下需按 SECURITY.md 放行 LAN 网段
 node --test web.test.mjs
 ```
 

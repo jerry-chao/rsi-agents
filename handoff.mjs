@@ -47,6 +47,7 @@ const COUNT_KEYS = ['payments', 'incomes', 'fees', 'taxes'];
 const CLARIFICATION_KEYS = ['question_codes', 'answer_codes', 'unresolved'];
 const TRIAGE_KEYS = ['engine', 'reason_code', 'confidence'];
 const FORBIDDEN_MARKERS = ['DECOY_', '/tmp/', 'userid', 'chatid', 'botid', 'raw_reason', 'sheet_name'];
+const UUID_RE = /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi;
 
 const isObject = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 const sameKeys = (value, keys) => isObject(value) &&
@@ -150,7 +151,9 @@ export function validateHandoffPackage(pkg, { decoys = [] } = {}) {
       !Number.isFinite(pkg.triage.confidence)) problems.push('triage 字段不合法');
   if (typeof pkg?.created_at !== 'string' || Number.isNaN(Date.parse(pkg.created_at))) problems.push('created_at 非法');
 
-  const serialized = JSON.stringify(pkg ?? {});
+  // A UUID's final segment is 12 hex chars and can be all digits; it is an
+  // identifier, not a bank account. Mask it before the long-number gate.
+  const serialized = JSON.stringify(pkg ?? {}).replace(UUID_RE, '<uuid>');
   for (const marker of [...FORBIDDEN_MARKERS, ...decoys]) {
     if (marker && serialized.includes(marker)) problems.push(`包含禁止内容：${marker.slice(0, 24)}`);
   }

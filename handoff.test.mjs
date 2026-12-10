@@ -55,6 +55,13 @@ test('demo chain covers six triggers with valid packages, candidates and rollbac
   }
 });
 
+test('an all-digit UUID tail is an identifier, not a long numeric secret', () => {
+  const { facts } = redactFacts(handoffCases[0].raw);
+  const handoffId = '00000000-0000-0000-0000-' + '123456789' + '012';
+  const pkg = buildHandoffPackage(facts, mockTriage(facts), { handoffId });
+  assert.equal(validateHandoffPackage(pkg, { decoys: handoffCases[0].decoys }).ok, true);
+});
+
 test('package schema is closed and rejects injected sensitive data', async () => {
   const report = await runHandoffDemo([handoffCases[0]]);
   const pkg = report.results[0].package;
